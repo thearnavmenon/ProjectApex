@@ -34,6 +34,7 @@ struct ProjectApexApp: App {
                 Task {
                     await deps.writeAheadQueue.flush()
                 }
+                Task { await deps.syncWorkoutLog() }
             }
         }
     }

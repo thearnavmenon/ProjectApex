@@ -660,6 +660,9 @@ func performFullDataReset(deps: AppDependencies) async {
         workoutSessionManager: deps.workoutSessionManager
     )
 
+    // 2c. The free-workout log lives in its own file, outside UserDefaults.
+    deps.workoutLog.clear()
+
     // 3. Remove the persisted userId so onboarding creates a fresh identity
     try? keychain.delete(.userId)
 

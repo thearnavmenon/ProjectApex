@@ -61,6 +61,9 @@ struct ContentView: View {
     /// before triggering regeneration.
     @State private var showNextProgrammeConfirmation: Bool = false
 
+    /// Presents the free-workout log over the Workout tab.
+    @State private var showWorkoutLog: Bool = false
+
     // MARK: - Crash recovery
 
     /// Non-nil when a crash-sentinel is found in UserDefaults on launch, indicating an
@@ -119,6 +122,9 @@ struct ContentView: View {
 
             // ── Tab 1: Workout ─────────────────────────────────────────────
             workoutTab
+            .fullScreenCover(isPresented: $showWorkoutLog) {
+                WorkoutLogView(store: deps.workoutLog, onFinished: { Task { await deps.syncWorkoutLog() } })
+            }
             .toolbar(.hidden, for: .tabBar)
             .tabItem {
                 Label("Workout", systemImage: "figure.strengthtraining.traditional")
@@ -548,7 +554,8 @@ struct ContentView: View {
                                 }
                             }
                             : nil,
-                        onCloseToTab0: { selectedTab = 0 }
+                        onCloseToTab0: { selectedTab = 0 },
+                        onLogOwnWorkout: { showWorkoutLog = true }
                     )
                     // Paused-session banner — shown when a different day is paused and no
                     // session is currently live (i.e. user is on the PreWorkoutView screen).
@@ -591,20 +598,22 @@ struct ContentView: View {
                         .font(.system(size: 26, weight: .heavy))
                         .fontWidth(.condensed)
                         .foregroundStyle(Apex.text)
-                    Text("Generate a program in the Program tab to start working out.")
+                    Text("Log any workout you like, or generate a program in the Program tab.")
                         .font(.subheadline)
                         .foregroundStyle(Apex.textDim)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)
                 }
+                LogOwnWorkoutButton(kind: .filled) { showWorkoutLog = true }
+                    .padding(.horizontal, 40)
+                    .padding(.top, 8)
                 Button {
                     selectedTab = 0
                 } label: {
-                    ApexButton(title: "Go to Program", icon: "calendar")
+                    ApexButton(title: "Go to Program", kind: .ghost, icon: "calendar")
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 40)
-                .padding(.top, 8)
                 Spacer()
             }
             .frame(maxWidth: .infinity)
@@ -659,6 +668,8 @@ struct ContentView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 40)
+                LogOwnWorkoutButton(kind: .ghost) { showWorkoutLog = true }
+                    .padding(.horizontal, 40)
                 Spacer()
             }
             .frame(maxWidth: .infinity)

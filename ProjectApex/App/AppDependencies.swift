@@ -55,6 +55,8 @@ final class AppDependencies {
     let lateArrivalNotificationQueue: LateArrivalNotificationQueue
     /// Orchestrates the full set-by-set AI coaching loop during active workout sessions.
     let workoutSessionManager: WorkoutSessionManager
+    /// On-phone log of free workouts (any exercise, no programme, no AI).
+    let workoutLog = WorkoutLogStore()
     /// #440 — single @Observable owner of live/paused day identity. Views read this
     /// one value (badge / banner / day-detail / calendar) so they cannot disagree.
     /// Polls the session actor at 500ms (live/paused) / 5s (idle). Replaced the former
