@@ -121,6 +121,8 @@ struct WorkoutView: View {
     /// Called when the user taps the × close button on the Tab 1 entry path (idle only).
     /// Switches the tab bar to Tab 0 without touching actor state.
     var onCloseToTab0: (() -> Void)? = nil
+    /// Opens the free-workout log from the pre-workout screen. Nil hides the button.
+    var onLogOwnWorkout: (() -> Void)? = nil
 
     // MARK: - Body
 
@@ -431,7 +433,8 @@ struct WorkoutView: View {
                 onBack: onBack,
                 onCloseToTab0: onCloseToTab0,
                 isGeneratingSession: isGeneratingSession,
-                onGenerateSession: onGenerateSession
+                onGenerateSession: onGenerateSession,
+                onLogOwnWorkout: onLogOwnWorkout
             )
             }
 

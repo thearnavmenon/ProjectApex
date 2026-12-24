@@ -7,6 +7,39 @@ Started 2026-06-07.
 
 ---
 
+## 2026-12-24 — You can now log any workout you like
+
+**The gap:**
+The app could only record the workouts it had planned. If you wanted to do your own thing,
+there was nowhere to write it down. It also needed the internet and a paid AI call before
+every set.
+
+**What I added:**
+- **A workout log.** A button at the top of the Workout tab opens it. Pick any exercise, or
+  type in your own, then enter weight, reps and how hard each set felt.
+- **A suggestion for next time.** Each exercise shows what you did last time and what to try
+  today. The rule is simple: if every set felt easy, go up a step. If not, same again. After
+  four weeks off, start at 70%.
+- **It works offline.** Everything saves to the phone after each change. No AI, no internet.
+  Finished workouts copy to the database whenever it can be reached.
+
+**A bug caught before it shipped:**
+All the tests were passing, but trying the app by hand showed that closing and reopening it
+in the middle of a workout wiped the past workouts. Loading the unfinished workout made the
+app save too early, over the top of the history. That is fixed, and a test now guards it.
+
+**How it was checked:**
+All 702 tests ran with no failures (11 skipped, because they need live services), and the log
+was tried by hand in the simulator. Not yet tried on a real phone, and copying to the real
+database is not yet tested because the database was asleep.
+
+**Not done yet:**
+Older workouts don't show up in the log, and a finished workout can't be edited or deleted.
+
+**Status:** Merged to main.
+
+---
+
 ## 2026-09-08 — The app went dark because the database fell asleep
 
 **What happened:**

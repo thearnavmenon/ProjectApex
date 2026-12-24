@@ -82,6 +82,8 @@ struct PreWorkoutView: View {
     /// a gym profile is confirmed; nil renders the CTA disabled with a "set up your gym"
     /// hint instead of routing to a no-op.
     var onGenerateSession: (() -> Void)? = nil
+    /// Opens the free-workout log (any exercise, no programme). Nil hides the button.
+    var onLogOwnWorkout: (() -> Void)? = nil
 
     // MARK: - Private state
     @State private var showSkipConfirmation: Bool = false
@@ -111,6 +113,10 @@ struct PreWorkoutView: View {
             } else {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 22) {
+                        // First, so logging is reachable without scrolling past the plan.
+                        if let onLogOwnWorkout {
+                            LogOwnWorkoutButton(kind: .ghost, action: onLogOwnWorkout)
+                        }
                         programProgressSection
                         if isFirstSession {
                             firstSessionBanner
